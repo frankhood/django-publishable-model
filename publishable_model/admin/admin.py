@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 import django
+from django.core.cache import cache
 from django.contrib import admin
 from django.utils import timezone, formats
 from django.utils.safestring import mark_safe
@@ -130,6 +131,7 @@ class PublishableModelAdmin(admin.ModelAdmin):
             publication_start=timezone.now(),
             publication_end=None,
         )
+        cache.clear()
         self.message_user(
             request,
             ngettext(
@@ -148,6 +150,7 @@ class PublishableModelAdmin(admin.ModelAdmin):
             publication_start=None,
             publication_end=None,
         )
+        cache.clear()
         self.message_user(
             request,
             ngettext(
